@@ -4,11 +4,7 @@
 
 **ReadMe**: [English](README.md) | [繁體中文](README.zh-TW.md)
 
-**Prompt (Claude)**: [English](en-US/meta-rules/Claude_Meta_Rules.md) | [繁體中文](zh-TW/元規則/Claude_Meta_Rules.md)
-
-**Prompt (DeepSeek)**: [English](en-US/meta-rules/DeepSeek_Meta_Rules.md) | [繁體中文](zh-TW/元規則/DeepSeek_Meta_Rules.md)
-
-**Prompt (GPT)**: [English](en-US/meta-rules/GPT_Meta_Rules.md) | [繁體中文](zh-TW/元規則/GPT_Meta_Rules.md)
+**Meta Rules (Universal Edition)**  [English](en-US/universal/meta-rules.md) | [繁體中文](zh-TW/通用版/元規則.md)
 
 **Prompt Design Memorandum**: [English](en-US/prompt-design-memorandum.md) | [繁體中文](zh-TW/提示詞設計備忘錄.md)
 
@@ -16,7 +12,7 @@
 
 ## AB Test Case Index
 
-Every case file follows the same layout: prompt → baseline response → Meta Rules response → quality audit. Full responses sit in collapsible sections so the audit can be read against them. The English files are translations of the Chinese originals.
+Cases are grouped by the model tested. Each file opens with the conditions used for that run. Early tests used versions of Meta Rules that differ from the current universal edition. Expand the responses to compare them with the audit. The English files are translations of the Chinese originals.
 
 ### Opus 5
 
@@ -57,23 +53,13 @@ Every case file follows the same layout: prompt → baseline response → Meta R
 | [Resume Rewrite — Cognitive Calibration and Numerical Survivability](en-US/AB-Test-Cases/DeepSeek%20V4.1%20Flash/Test-1：resume-rewrite-cognitive-calibration-and-numerical-survivability.md) | [zh-TW](zh-TW/AB測試實例/DeepSeek%20V4.1%20Flash/測試1：履歷改寫-認知校準與數字存活性.md) |
 | [SVG Drawing (HTML artifacts, deliberately un-audited)](en-US/AB-Test-Cases/DeepSeek%20V4.1%20Flash/Test-2：svg-drawing-test/Test-2：svg-drawing-test.md) | [zh-TW](zh-TW/AB測試實例/DeepSeek%20V4.1%20Flash/測試2：SVG繪圖測試-鵜鶘騎自行車動畫/測試2：SVG繪圖測試.md) |
 
-## Cross-Model Test Summary
-
-Tested across Claude, GPT, Gemini, and DeepSeek (web interface only):
-- Claude shows the most consistent and highest gains — reliably triggering cognitive behaviors that other setups don't produce on their own. Both editions work: the Chinese edition thinks more broadly, the English edition goes deeper into detail.
-- Both the Chinese and English versions are effective on GPT; the key is explicitly requiring response format compliance (see the [GPT Meta Rules](en-US/meta-rules/GPT_Meta_Rules.md) for details). The response format is the most direct indicator of whether Meta Rules is in effect: collapsed means not in effect, but an intact format does not prove it is. GPT has a routing layer that causes format collapse on seemingly simple tasks; the effect is clearest on tasks that are not simple at face value.
-- Gemini responds better to the English version, but its training bias toward search-engine-style quick answers keeps both reasoning and output too short for the framework to fully unfold. Cognitive shifts are observable but constrained.
-- The English version of DeepSeek performs better; the Chinese version also has a noticeable impact, but in most cases its depth and quality cannot match those of the English version.
-
-The findings below are primarily based on Claude.
-
 ---
 
 ## Before You Start
 
 ### What This Is
 
-Meta Rules is an open experiment in prompt design — an attempt to improve AI response quality through a persistently loaded cognitive architecture rather than per-query prompt tricks.
+Meta Rules is an open experiment in prompt design — an attempt to improve AI response quality through a persistently loaded cognitive architecture rather than per-query prompt tricks. The discussion below draws primarily on tests with Claude models.
 
 This is not peer-reviewed research. All theoretical explanations (attention mechanism reasoning, semantic field models, etc.) are best-fit attributions based on public transformer architecture knowledge and observable behavioral differences. We haven't traced internal parameters and can't directly verify causal chains. The value of these theories is that they consistently explain observed phenomena and guide design iteration — but they are inferences, not proofs.
 
@@ -145,7 +131,7 @@ In testing, tasks that look like quick jobs — "fix up my résumé," "write a r
 They say "improve the wording"; they need "land that job."
 They say "write a blurb"; they need "get the apartment rented."
 
-Meta Rules' headroom isn't determined by how complex the question is, but by how much intent the user has packed into a single sentence. On GPT this pattern is masked by the routing behavior described in the Cross-Model Test Summary.
+Meta Rules' headroom isn't determined by how complex the question is, but by how much intent the user has packed into a single sentence.
 
 ### Practical Tips
 
@@ -165,8 +151,15 @@ More specialized append examples:
 > **When you don't know what to ask or where the problem is:**
 > "Help me explore. Bring Fractal Recursion's analytical density into the conversation — lay out your reading of my input, your multi-angle observations on structural ambiguities, and embed exploratory questions at the logical seams to guide my exploration. Don't list prefab options, don't ask empty questions without analytical backing. Each round, deepen the analysis based on my response, iterating toward the source of what I actually want — the underlying cognitive state driving the surface-level uncertainty."
 
-**The response format is a live indicator of how well Meta Rules is working.**
-If the response structure (Core Decision, Intent-Optimal Solution, Self-Critique, Next Steps) starts to loosen or disappear, Meta Rules' weight in attention is dropping and quality usually follows. You can re-anchor with:
+**How can you tell when the influence of Meta Rules is fading in a long conversation?**
+
+Changes in format are easy to spot. Which judgments did the model make on its own a few turns ago that you now have to prompt it to make?
+
+Suppose you add a constraint that rules out the original plan. The model mentions it under “Core Decision” but still tells you to follow that plan under “Intent-Optimal Solution.” The headings are intact, yet you have to overturn the decision yourself.
+
+Now consider [Test B in the four ultralight tasks](en-US/AB-Test-Cases/Opus%204.6/Test-7：ultralight-four-tasks-quality-survival-without-format.md#test-b). When someone says, “I feel like maybe I'm not cut out to be a mom,” both responses ask when that thought began. Before asking, the baseline response reassures her that the people who keep asking themselves this question are the ones who genuinely care. The Meta Rules response has no section headings at all. It offers to hear her out first, then work out together “which parts are real signals, and which might be exhaustion or self-blame talking.”
+
+If you keep having to remind the model what it already knows, or it takes several follow-ups to turn general advice into something you can do, try this reminder.
 
 > "Based on response quality, I sense your adherence to Meta Rules weakening. Reload Meta Rules to restore weight. Follow the response format — but not superficially; it must be forged from Fractal Recursion's gains. Going forward as well."
 

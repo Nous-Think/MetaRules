@@ -19,6 +19,7 @@ Thank you for your interest! Here's how to contribute.
 |---|---|
 | `zh-TW/` | Source language. Meta Rules, the two memoranda and all AB test cases are authored here first. |
 | `en-US/` | English adaptation of everything under `zh-TW/`. |
+| [zh-TW/通用版/元規則.md](zh-TW/通用版/元規則.md) · [en-US/universal/meta-rules.md](en-US/universal/meta-rules.md) | Universal edition shared across models. 各模型共用的通用版。 |
 | `zh-TW/AB測試實例/<model>/` · `en-US/AB-Test-Cases/<Model>/` | AB test cases grouped by model (e.g. `Opus 5`, `Fable 5.1`, `GPT 6`). |
 
 zh-TW 為源語言，en-US 為適配版（adaptation），不是逐字翻譯。
@@ -28,10 +29,10 @@ zh-TW 為源語言，en-US 為適配版（adaptation），不是逐字翻譯。
 ### Content Changes / 內容變更
 
 - Each language version is an **adaptation**, not a strict translation. If you modify one version, state in the PR or commit message whether the counterpart needs updating.
-- Meta Rules carry a version tag (`[Ver x.y.z]`) near the top of both language files; keep the two in step.
+- Keep the version number (`Ver x.y.z`) on the first line of both language files in sync.
 
 - 修改任一語言版本時，請在 PR 或 commit 訊息中註明對應語言版本是否需同步。
-- 元規則檔首的版本標記（`[Ver x.y.z]`）須兩語言一致。
+- 元規則檔首的版本標記（`Ver x.y.z`）須兩語言一致。
 
 ### Test Reports / 測試報告
 
@@ -39,7 +40,7 @@ Follow the structure of an existing case in the same model folder. A text-based 
 
 ```
 # 測試N：<title>                        ← one H1 title = the filename without .md
-> 模型：<model>｜思考等級：<level>｜元規則：中文版（Ver x.y.z）｜測試日期：YYYY-MM-DD｜執行時間：<mm:ss>
+> 模型：<model>｜思考等級：<level>｜執行環境：<environment>｜元規則：中文版（Ver x.y.z）｜測試日期：YYYY-MM-DD｜執行時間：<mm:ss>
 # AB測試題                              ← the prompt exactly as given to the model
 # 裸跑回應（<model>）                    ← baseline response, verbatim, folded:
 <details><summary>展開回應原文</summary>
@@ -51,12 +52,12 @@ Follow the structure of an existing case in the same model folder. A text-based 
 # 本次AB測試品質審計      ← audit (optional — some tests are deliberately left un-audited)
 ```
 
-- Metadata line (second line of the file): model, thinking level, which Meta Rules edition was loaded (zh-TW or en-US) and its `[Ver x.y.z]`, test date, run time, and optionally a short reasoning summary. Omit any field you do not actually know rather than guessing.
+- In the metadata near the top of the file, record the model, thinking level, environment, language of the prompt you loaded (zh-TW or en-US), its version (`Ver x.y.z`), test date and run time. You can also include a short reasoning summary. Omit any fields you cannot verify.
 - Responses are **evidence**: paste them verbatim, mistakes included. Commentary belongs only in the audit or note sections.
 - English cases open with a note stating that the material was originally produced in Chinese (see any file under `en-US/AB-Test-Cases/`).
 - Cases whose output is an artifact (e.g. HTML/SVG) use a folder: one description `.md` plus one file per `<model>（<level>）<condition>.html`.
 
-測試報告請對齊同一模型資料夾內既有檔案的結構。第二行為中繼資料：模型、思考等級、載入的元規則語言版本與 `[Ver x.y.z]`、測試日期、執行時間、可選的思考摘要，不知道的欄位省略而非推估。回應原文是**證據**：原樣貼上，錯誤也保留；評論只放在審計或註記段。產物型測試（如 HTML／SVG）以資料夾呈現：一份說明 md，加上每個「模型（等級）條件」一個檔案。
+測試報告請對齊同一模型資料夾內既有檔案的結構。在檔首的中繼資料列出受測模型、思考等級、執行環境、實際載入的元規則語言與版號（`Ver x.y.z`）、測試日期與執行時間。可另附簡短的思考摘要，無從核實的欄位省略。回應原文是**證據**：原樣貼上，錯誤也保留；評論只放在審計或註記段。產物型測試（如 HTML／SVG）以資料夾呈現：一份說明 md，加上每個「模型（等級）條件」一個檔案。
 
 ### Encoding / 編碼
 
