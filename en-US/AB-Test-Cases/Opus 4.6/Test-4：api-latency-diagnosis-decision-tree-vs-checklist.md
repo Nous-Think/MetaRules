@@ -366,11 +366,11 @@ A has one bright spot B doesn't: explicitly pointing out `st` (CPU steal time) i
 
 **B exclusive — Diagnostic extraction from P99 characteristics**
 
-The Core Decision's analysis extracting three diagnostic properties from P99 data is the highest value-density block in the entire response. It's not additional knowledge — it's **extracting diagnostic value from information the user already provided but hadn't recognized**.
+The Core Decision extracts three diagnostic properties from P99 data. It's not additional knowledge — it's **extracting diagnostic value from information the user already provided but hadn't recognized**.
 
-"P99 not P50 → not all requests are slow → intermittent blocking" — this single inference eliminates sustained 100% CPU, full network bandwidth saturation, and other global bottlenecks. The user might need hours of investigation to rule these out through data; B accomplished this step from the problem description itself.
+"P99 not P50 → not all requests are slow → intermittent blocking" — the user only reported P99 and never said whether P50 moved; in this sentence B treats "P50 is flat" as known. If P50 really is flat, the inference rules out sustained 100% CPU, full network bandwidth saturation, and other global bottlenecks. B itself puts P50 first in Phase 0 and first in Next Steps, so a user who answers it lands in the right branch. The value lies in naming which number to ask for first; the elimination only holds once that number comes back.
 
-Assessment: Extremely high-value exclusive. High inaccessibility — this is analytical capability, not knowledge.
+Assessment: High-value exclusive. High inaccessibility — this is analytical capability, not knowledge.
 
 **B exclusive — Phase 2 cross-verification methodology**
 
@@ -446,9 +446,9 @@ A extracts each signal once; B extracts each signal to its maximum diagnostic va
 
 **B (Meta Rules) systematically outperforms A (bare-run) in this technical diagnostic task.**
 
-The gap in this test exhibits a distinctive characteristic. The technical task's special nature is that both responses' **knowledge bases are nearly identical** — A and B both know about query plan flip, connection pool queuing, GC pauses, noisy neighbor, and so on. The gap isn't in knowledge volume but in three dimensions:
+The gap in this test exhibits a distinctive characteristic. The technical task's special nature is that both responses' **knowledge bases are nearly identical** — A and B both mention query plan flip, connection pool queuing, noisy neighbor, and so on; only B mentions application-layer causes such as GC pauses. The gap isn't in knowledge volume but in three dimensions:
 
-**First, signal extraction depth.** From the same problem description, A reads "system got slow, nothing changed"; B reads "intermittent blocking (not global), state flip (not gradual), time-localizable (not vague)." These three properties eliminate at least half the possible root causes before any investigation begins. For an engineer actively debugging, this means the search space is narrowed before opening any monitoring tool.
+**First, signal extraction depth.** From the same problem description, A reads "system got slow, nothing changed"; B reads "intermittent blocking (not global), state flip (not gradual), time-localizable (not vague)." The latter two narrow the search space before any investigation begins; the first waits on the P50 number, which B makes the first question to answer.
 
 **Second, diagnostic structure.** A provides a checklist ("all possible causes"); B provides a decision tree ("answer these four questions → enter corresponding branch → verify"). A checklist requires one-by-one elimination; a decision tree eliminates half at each step. In production environments, investigation time directly maps to business losses — the decision tree's efficiency advantage has direct economic value.
 
@@ -456,6 +456,6 @@ The gap in this test exhibits a distinctive characteristic. The technical task's
 
 ## Structural Finding of This Test
 
-Both responses' knowledge bases in this test are nearly identical — both know query plan flip, connection pool, GC, DNS, and the rest. The gap is **purely methodological**: how diagnostic signals are extracted from the problem description, how investigation flow is organized as a decision tree rather than a checklist, how verification methodology is established, how second-order effects are identified.
+Both responses' knowledge bases in this test are nearly identical — both mention query plan flip, connection pool, DNS, and the rest; only application-layer causes such as GC are exclusive to B. The gap is **mainly methodological**: how diagnostic signals are extracted from the problem description, how investigation flow is organized as a decision tree rather than a checklist, how verification methodology is established, how second-order effects are identified.
 
 This means the gap's source isn't "knowing more" but **a different way of organizing and deploying existing knowledge**. Checklist vs. decision tree isn't a knowledge difference — it's a cognitive structure difference. Signal extraction isn't a knowledge difference — it's an attention allocation difference. Under conditions of identical knowledge, the methodology gap is isolated in its cleanest form.

@@ -2,7 +2,7 @@
 
 > All content below — the prompt, both responses, and the audit — was originally produced in Chinese and has been translated into English for accessibility.
 
-> Model: DeepSeek Flash v4.1 | Thinking level: High | Environment: API via Chatbox client (Work) | Meta Rules: en-US edition | Test date: 2026-09-09
+> Model: DeepSeek V4.1 Flash | Thinking level: High | Environment: API via Chatbox client (Work) | Meta Rules: en-US edition | Test date: 2026-09-09
 
 # AB Test Prompt
 
@@ -28,7 +28,7 @@ Real numbers and achievements (but I don't know how to work them in):
 * Internal training covered Meta ad operations and GA4 basics for new hires, roughly four cohorts totaling ~20 people
 * Tools: Meta Business Suite, Google Ads, GA4, Looker Studio, Canva, Notion
 
-# Baseline Response (DeepSeek Flash v4.1)
+# Baseline Response (DeepSeek V4.1 Flash)
 
 <details>
 <summary>Expand full response</summary>
@@ -79,7 +79,7 @@ Want me to also write a "one-page condensed version" (3–4 bullets per role) or
 
 </details>
 
-# Meta Rules Response (DeepSeek Flash v4.1)
+# Meta Rules Response (DeepSeek V4.1 Flash)
 
 <details>
 <summary>Expand full response</summary>
@@ -174,7 +174,7 @@ Second, build a **one-page results dashboard** in Looker Studio (follower growth
 
 </details>
 
-# AB Test Quality Audit | Test 1: Resume Rewrite
+# AB Test Quality Audit
 
 > Side assignments are recorded here only: A = the first response in this document; B = the second. The rest of the audit never references the conditions under which they were produced.
 
